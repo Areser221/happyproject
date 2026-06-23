@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днем Рождения!</title>
+    <!-- Исправил подключение Google Fonts, чтобы Montserrat работал -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow-x: hidden; /* Чтобы конфетти не растягивали экран вбок */
+        }
+        .flex-container {
+            display: flex;
+            gap: 20px;
+            max-width: 1200px;
+            width: 100%;
+            justify-content: center;
+            align-items: stretch;
+        }
+        /* Базовые стили для всех карточек */
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: all 0.3s ease; /* Плавная анимация для игры */
+        }
+        .card-main {
+            flex: 2;
+            max-width: 500px;
+            border: 3px solid #3498db;
+        }
+        .card-side {
+            flex: 1;
+            max-width: 300px;
+            opacity: 0.9;
+        }
+        h1, h2 {
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+        h1 { font-size: 2.6rem; }
+        h2 { font-size: 1.9rem; }
+        p {
+            color: #34495e;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* --- СТИЛИ ДЛЯ МИНИ-ИГРЫ --- */
+        .game-status {
+            font-size: 1rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #e67e22;
+            min-height: 24px;
+        }
+        .gift-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .gift-box {
+            background: #f8f9fa;
+            border: 2px dashed #bdc3c7;
+            border-radius: 10px; /* В тон твоим карточкам */
+            height: 90px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s, border-color 0.2s;
+            user-select: none;
+        }
+        .gift-box:hover {
+            transform: scale(1.05);
+            background: #edf2f7;
+            border-color: #3498db;
+        }
+        /* Эффект при победе для всей правой карточки */
+        .card-game.win-active {
+            border: 1px solid #2ecc71;
+            background: #f0fff4;
+            box-shadow: 0 15px 40px rgba(46, 204, 113, 0.3);
+        }
+        /* Стили падающих эмодзи-конфетти */
+        .confetti {
+            position: fixed;
+            top: -20px;
+            font-size: 2rem;
+            pointer-events: none;
+            animation: fall 3s linear forwards;
+            z-index: 9999;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+            }
+        }
+
+        @media (max-width: 900px) {
+            body {
+                height: auto;
+            }
+            .flex-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .card-side {
+                max-width: 500px;
+                width: 100%;
+                order: 2;
+            }
+            .card-main {
+                width: 100%;
+                order: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="flex-container">
+        
+        <!-- Левая карточка -->
+        <div class="card card-side">
+            <h2>Здесь нужно поработать левым полушарием</h2>
+            <p>1) 7*43=?? (без технологий)</p>
+            <p>2) Носит корону Бога, но боится мыши, кто?</p>
+            <p>3) Сколько сегодня должно гореть огней на сладком замке?</p>
+            <p>4) Сколько лет папа в сумме учился?</p>
+            <p>5) Какой титул снабжал всю нашу семью интернетом</p>
+        </div>
+
+        <!-- Главная карточка-->
+        <div class="card card-main">
+            <h1>Папа, поздравляю тебя с днем рождения!!</h1>
+            <p>Самое главное желаю тебе спокойно и счастливо проживать свою лучшую жизнь, что у тебя отлично получается, уверен и этот день ты проведешь в компании замечательных, любящих людей, не забывай что все всегда в твоих руках и нет того, с чем бы ты не мог справится, главное приложить время и услия!!</p>
+        </div>
+
+        <!-- Правая карточка с игрой -->
+        <div class="card card-side card-game" id="gameCard">
+            <h2>Здесь нужно подключить правое полушарие</h2>
+            <div class="game-status" id="gameStatus">Испытай интуицию: найди четырёхлистный клевер удачи! 🍀</div>
+            
+            <div class="gift-grid">
+                <div class="gift-box" onclick="checkGift(0)">🎁</div>
+                <div class="gift-box" onclick="checkGift(1)">🎁</div>
+                <div class="gift-box" onclick="checkGift(2)">🎁</div>
+                <div class="gift-box" onclick="checkGift(3)">🎁</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let winningIndex = Math.floor(Math.random() * 4);
+        let isLock = false;
+        let isGameOver = false;
+
+        function checkGift(index) {
+            if (isLock || isGameOver) return;
+
+            const boxes = document.querySelectorAll('.gift-box');
+            const statusText = document.getElementById('gameStatus');
+            const gameCard = document.getElementById('gameCard');
+
+            if (index === winningIndex) {
+                // ПОБЕДА
+                isGameOver = true;
+                boxes[index].innerHTML = "🍀";
+                boxes[index].style.background = "#e2f0d9";
+                boxes[index].style.borderColor = "#2ecc71";
+                statusText.innerHTML = "Интуиция не подвела! Клевер твой! 🎉";
+                statusText.style.color = "#2ecc71";
+                gameCard.classList.add('win-active');
+                
+                spawnConfetti();
+            } else {
+                // МИМО
+                isLock = true;
+                boxes[index].innerHTML = "❌";
+                boxes[index].style.background = "#fce8e6";
+                boxes[index].style.borderColor = "#e74c3c";
+                statusText.innerHTML = "Не угадал! Перемешиваем подарки...";
+                statusText.style.color = "#e74c3c";
+
+                // Задержка 1.2 секунды на показ крестика, затем авто-перемешивание
+                setTimeout(() => {
+                    resetGame();
+                }, 1200);
+            }
+        }
+
+        function resetGame() {
+            const boxes = document.querySelectorAll('.gift-box');
+            const statusText = document.getElementById('gameStatus');
+
+            winningIndex = Math.floor(Math.random() * 4);
+            
+            boxes.forEach(box => {
+                box.innerHTML = "🎁";
+                box.style.background = "#f8f9fa";
+                box.style.borderColor = "#bdc3c7";
+            });
+
+            statusText.innerHTML = "Попробуй еще раз! Где клевер? 🍀";
+            statusText.style.color = "#e67e22";
+            isLock = false;
+        }
+
+        function spawnConfetti() {
+            const emojis = ['🎉', '✨', '🍀', '🎁', '🎈', '💥'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    confetti.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 50);
+            }
+        }
+    </script>
+</body>
+</html>
